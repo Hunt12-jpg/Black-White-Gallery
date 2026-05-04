@@ -1,0 +1,450 @@
+@import 'tailwindcss';
+@import '../../public/css/app.css';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-display: 'Orbitron', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+    :root {
+        --bg: #050505;
+        --bg-soft: #0d0d0e;
+        --panel: rgba(17, 17, 18, 0.96);
+        --panel-alt: rgba(12, 12, 13, 0.96);
+        --text: #f2f2ef;
+        --text-soft: #bdbdb6;
+        --text-dim: #8b8b85;
+        --accent: #f1f1eb;
+        --line: rgba(255, 255, 255, 0.1);
+        --line-strong: rgba(255, 255, 255, 0.18);
+        --success: #98b89d;
+        --danger: #d78383;
+        --shadow: 0 18px 40px rgba(0, 0, 0, 0.38);
+        --shadow-soft: 0 10px 24px rgba(0, 0, 0, 0.22);
+        --container: min(1220px, calc(100% - 28px));
+        --radius-lg: 20px 8px 20px 8px;
+        --radius-md: 16px 6px 16px 6px;
+        --radius-sm: 12px 4px 12px 4px;
+        --nav-height: 62px;
+        --scrollbar-thumb: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.06));
+        --scrollbar-thumb-strong: linear-gradient(180deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.1));
+        --scrollbar-track: rgba(255, 255, 255, 0.03);
+    }
+
+    *,
+    *::before,
+    *::after {
+        box-sizing: border-box;
+    }
+
+    html {
+        @apply scroll-smooth;
+        scrollbar-gutter: stable;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
+    }
+
+    body {
+        @apply m-0 min-h-screen overflow-x-hidden text-sm font-sans;
+        color: var(--text);
+        line-height: 1.6;
+        background:
+            radial-gradient(circle at top left, rgba(255, 255, 255, 0.05), transparent 28%),
+            radial-gradient(circle at bottom right, rgba(255, 255, 255, 0.04), transparent 24%),
+            linear-gradient(180deg, #050505 0%, #0b0b0c 48%, #040404 100%);
+    }
+
+    body.sidebar-open,
+    body.photo-lightbox-open {
+        @apply overflow-hidden;
+    }
+
+    body::before,
+    body::after {
+        content: "";
+        @apply pointer-events-none fixed inset-0 -z-10;
+    }
+
+    body::before {
+        background:
+            linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+            linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+        background-size: 110px 110px;
+        mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.4), transparent 82%);
+    }
+
+    body::after {
+        background:
+            radial-gradient(circle at 10% 0, rgba(255, 255, 255, 0.05), transparent 20%),
+            radial-gradient(circle at 100% 80%, rgba(255, 255, 255, 0.04), transparent 18%);
+    }
+
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar,
+    *::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+    }
+
+    html::-webkit-scrollbar-track,
+    body::-webkit-scrollbar-track,
+    *::-webkit-scrollbar-track {
+        background: rgba(18, 18, 19, 0.96);
+    }
+
+    html::-webkit-scrollbar-thumb,
+    body::-webkit-scrollbar-thumb,
+    *::-webkit-scrollbar-thumb {
+        @apply rounded-full;
+        background: linear-gradient(180deg, rgba(92, 89, 81, 0.92), rgba(60, 58, 53, 0.94));
+        border: 2px solid rgba(10, 10, 11, 0.98);
+    }
+
+    html::-webkit-scrollbar-thumb:hover,
+    body::-webkit-scrollbar-thumb:hover,
+    *::-webkit-scrollbar-thumb:hover {
+        background: linear-gradient(180deg, rgba(124, 119, 106, 0.96), rgba(78, 74, 66, 0.98));
+    }
+
+    ::selection {
+        @apply bg-white;
+        color: #111;
+    }
+
+    a {
+        @apply text-inherit no-underline;
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+        font: inherit;
+    }
+
+    button,
+    input,
+    textarea,
+    select,
+    a {
+        transition:
+            transform 180ms ease,
+            background-color 180ms ease,
+            border-color 180ms ease,
+            color 180ms ease,
+            box-shadow 180ms ease;
+    }
+
+    img {
+        @apply block max-w-full;
+    }
+}
+
+@layer components {
+    .container {
+        @apply mx-auto min-w-0;
+        width: var(--container);
+    }
+
+    .page-shell {
+        @apply py-4 pb-10;
+    }
+
+    .app-layout {
+        @apply grid items-start;
+        gap: 18px;
+        grid-template-columns: minmax(232px, 280px) minmax(0, 1fr);
+    }
+
+    .page-main,
+    .page-content,
+    .section-block,
+    .section-heading,
+    .stats-grid,
+    .photo-grid,
+    .feature-list,
+    .sidebar-actions,
+    .filter-panel,
+    .album-grid {
+        @apply grid min-w-0;
+    }
+
+    .page-main {
+        @apply gap-5;
+    }
+
+    .page-content {
+        gap: 22px;
+    }
+
+    .section-block {
+        @apply gap-6;
+    }
+
+    .section-heading {
+        @apply gap-2;
+        max-width: 620px;
+    }
+
+    .topbar-links,
+    .hero-actions,
+    .album-toolbar,
+    .owner-actions,
+    .photo-meta,
+    .split-heading,
+    .photo-actions,
+    .photo-detail-toolbar,
+    .photo-album-actions {
+        @apply flex min-w-0 flex-wrap items-start;
+        gap: 14px;
+    }
+
+    .split-heading {
+        @apply justify-between gap-x-5;
+        row-gap: 18px;
+    }
+
+    .topbar {
+        @apply relative flex items-center justify-between overflow-hidden border p-5;
+        min-height: var(--nav-height);
+        border-color: var(--line);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow);
+        background: linear-gradient(180deg, var(--panel), var(--panel-alt));
+        backdrop-filter: blur(14px);
+    }
+
+    .topbar::before,
+    .section-block::before,
+    .card::before,
+    .form-card::before,
+    .hero-copy::before,
+    .auth-copy::before {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+        pointer-events: none;
+    }
+
+    .card,
+    .form-card,
+    .hero-copy,
+    .auth-copy,
+    .sidebar-panel {
+        @apply relative min-w-0 overflow-hidden;
+        border: 1px solid var(--line);
+        box-shadow: var(--shadow);
+    }
+
+    .card,
+    .form-card,
+    .sidebar-panel {
+        @apply p-5;
+        border-radius: var(--radius-lg);
+        background: linear-gradient(180deg, var(--panel), var(--panel-alt));
+        backdrop-filter: blur(14px);
+    }
+
+    .hero-copy,
+    .auth-copy {
+        @apply grid content-start gap-3 p-6;
+        border-radius: var(--radius-lg);
+        background:
+            radial-gradient(circle at top right, rgba(255, 255, 255, 0.07), transparent 30%),
+            linear-gradient(160deg, rgba(24, 24, 25, 0.97), rgba(9, 9, 10, 0.96));
+    }
+
+    .hero,
+    .auth-shell,
+    .gallery-shell,
+    .dashboard-layout,
+    .photo-detail-layout,
+    .album-hero,
+    .editor-shell {
+        @apply grid min-w-0;
+        gap: 18px;
+    }
+
+    .hero,
+    .auth-shell {
+        @apply items-start;
+        grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.92fr);
+    }
+
+    .gallery-shell {
+        @apply items-start;
+        grid-template-columns: minmax(240px, 280px) minmax(0, 1fr);
+    }
+
+    .dashboard-layout,
+    .album-hero,
+    .photo-detail-layout,
+    .editor-shell {
+        @apply items-start;
+        grid-template-columns: minmax(0, 1.15fr) minmax(290px, 0.85fr);
+    }
+
+    .eyebrow,
+    .brand strong,
+    .brand small,
+    .button,
+    .button-secondary,
+    .chip,
+    .field label {
+        font-family: var(--font-display);
+    }
+
+    .eyebrow {
+        @apply inline-flex items-center gap-1.5 font-bold uppercase;
+        color: #d9d9d2;
+        font-size: 0.6rem;
+        letter-spacing: 0.16em;
+    }
+
+    .eyebrow::before {
+        content: "";
+        @apply h-px w-6 rounded-full bg-current;
+    }
+
+    .button,
+    .button-secondary {
+        @apply inline-flex cursor-pointer items-center justify-center px-5 text-center font-extrabold uppercase;
+        min-height: 48px;
+        font-size: 0.62rem;
+        line-height: 1.3;
+        letter-spacing: 0.08em;
+        border: 1px solid transparent;
+        border-radius: var(--radius-sm);
+    }
+
+    .button {
+        color: #111;
+        background: linear-gradient(135deg, #ffffff 0%, #dbdbd6 44%, #8e8e88 100%);
+        border-color: rgba(255, 255, 255, 0.4);
+    }
+
+    .button-secondary {
+        color: var(--accent);
+        background: rgba(255, 255, 255, 0.04);
+        border-color: var(--line);
+    }
+
+    .button:hover,
+    .button-secondary:hover {
+        @apply -translate-y-px;
+    }
+
+    .button-secondary:hover {
+        background: rgba(255, 255, 255, 0.08);
+        border-color: var(--line-strong);
+    }
+
+    .button-block,
+    .gallery-sidebar .button,
+    .gallery-sidebar .button-secondary,
+    .sidebar-actions .button,
+    .form-actions .button {
+        @apply w-full;
+    }
+
+    .chip {
+        @apply inline-flex max-w-full items-center px-3 leading-none;
+        min-height: 34px;
+        white-space: normal;
+        color: var(--accent);
+        font-size: 0.62rem;
+        letter-spacing: 0.05em;
+        border-radius: 10px 4px 10px 4px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .field {
+        @apply grid gap-2;
+    }
+
+    .field label {
+        @apply font-bold uppercase;
+        color: var(--accent);
+        font-size: 0.68rem;
+        letter-spacing: 0.08em;
+    }
+
+    .input {
+        @apply w-full;
+        min-height: 50px;
+        padding: 0 16px;
+        color: var(--text);
+        font-size: 0.84rem;
+        border-radius: 14px 6px 14px 6px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: #0b0b0c;
+    }
+
+    .input::placeholder {
+        color: #a3a39b;
+    }
+
+    .input:focus,
+    .photo-shortcut-select:focus-visible {
+        @apply outline-none;
+        border-color: rgba(255, 255, 255, 0.28);
+        box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.05);
+    }
+
+    .textarea {
+        @apply resize-y;
+        min-height: 104px;
+        padding: 14px 16px;
+    }
+
+    .flash {
+        @apply border py-4;
+        padding-inline: 18px;
+        border-color: var(--line);
+        border-radius: var(--radius-md);
+        box-shadow: var(--shadow-soft);
+        background: linear-gradient(180deg, rgba(19, 19, 20, 0.9), rgba(10, 10, 11, 0.9));
+    }
+
+    .flash-success {
+        border-color: rgba(139, 176, 126, 0.45);
+    }
+
+    .flash-error {
+        border-color: rgba(212, 135, 98, 0.45);
+    }
+
+    .stats-grid,
+    .photo-grid {
+        gap: 14px;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+    }
+
+    .stat-card,
+    .mini-card,
+    .danger-box,
+    .photo-description,
+    .comment-feed-item,
+    .comment-preview {
+        @apply grid gap-2 px-4;
+        padding-block: 14px;
+        border-radius: var(--radius-md);
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.015));
+        border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .empty-state {
+        @apply grid w-full justify-items-start gap-2.5 border-dashed;
+    }
+}
